@@ -5,6 +5,8 @@ import { WorkoutSession } from "@/lib/gymData";
 import GymStats from "@/components/gym/GymStats";
 import NewSessionForm from "@/components/gym/NewSessionForm";
 import SessionHistory from "@/components/gym/SessionHistory";
+import WorkoutPlanPanel from "@/components/gym/WorkoutPlanPanel";
+import BodyPanel from "@/components/gym/BodyPanel";
 
 export default function GymPage() {
   const [sessions, setSessions] = useLocalStorage<WorkoutSession[]>(
@@ -30,6 +32,8 @@ export default function GymPage() {
       </div>
 
       <GymStats sessions={sessions} />
+      <BodyPanel />
+      <WorkoutPlanPanel sessions={sessions} />
       <NewSessionForm onSave={addSession} />
       <SessionHistory sessions={sessions} onDelete={deleteSession} />
     </div>

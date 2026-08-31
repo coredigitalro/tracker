@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { touchLastSaved } from "./memory";
 
 function readStorage<T>(key: string, initialValue: T): T {
   if (typeof window === "undefined") return initialValue;
@@ -39,6 +40,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
         const resolved = typeof next === "function" ? (next as (p: T) => T)(prev) : next;
         try {
           window.localStorage.setItem(key, JSON.stringify(resolved));
+          touchLastSaved();
         } catch {
           // ignore quota errors
         }

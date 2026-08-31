@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Program", sub: "săptămână & faze" },
-  { href: "/gym", label: "Sală", sub: "jurnal antrenamente" },
+  { href: "/gym", label: "Sală", sub: "antrenamente & corp" },
+  { href: "/business", label: "Business", sub: "clienți & venituri" },
+  { href: "/sanatate", label: "Sănătate", sub: "jurnal observații" },
+  { href: "/chat", label: "Chat", sub: "asistent AI" },
+  { href: "/date", label: "Date", sub: "backup & memorie" },
 ];
 
 export default function NavRail() {
@@ -21,12 +25,12 @@ export default function NavRail() {
           Toamna 2026
         </p>
       </div>
-      <ul className="flex md:flex-col px-3 pb-4 md:pb-6 gap-1">
+      <ul className="flex flex-wrap md:flex-col px-3 pb-4 md:pb-6 gap-1">
         {LINKS.map((link) => {
           const active =
             link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
           return (
-            <li key={link.href} className="flex-1 md:flex-none">
+            <li key={link.href} className="md:flex-none">
               <Link
                 href={link.href}
                 className={`block rounded-md px-3 py-2 transition-colors ${
